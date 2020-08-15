@@ -99,18 +99,83 @@ Metabase Addon's are special function written using core Metabase API.
 
     `from MetabaseClient.Addon import SearchCard`
 
+    `search = SearchCard(url = 'url',username = 'email',password = 'pass')`
+
 - SearchCard Features
-
-- init 
-
-   `search = SearchCard(url = 'url',username = 'email',password = 'pass')`
 
    1. Keyword Search: This allows its user to search storied SQL queries containing parameter keyword.
      
-
-      Search Algo: Simple for loop search with find str class function
+      Search Algo: Simple for loop search with find() from str class function
 
       Usange: `search.search_by_keyword('st_intersect')`
+
+   2. Email/Creator Search: This allows its user to search storied SQL queries' creator by parameter email id.
+     
+      Search Algo: Simple for loop search with find() from str class function
+
+      Usange: `search.search_by_email('rahulrathi@xyz.com')`
+
+   3. Title Search: This allows its user to search storied SQL queries' title by containing the passed parameter keyword.
+     
+      Search Algo: Simple for loop search with find() from str class function
+
+      Usange: `search.search_by_name('revenue')`
+
+   4. function Search: This allows its user to search storied SQL queries' by custom search parameter function.
+     
+      Search Algo: As per applied function.
+
+      Usange: 
+
+             `# define a function which take query as input parameter`
+             `def cust_fun(query):`
+    
+               `# write function definition `
+               `# return true if you want that query in final results`
+    
+               `if len(query) < 10 :  # condition defination`
+                   `return True # return true to append query in output result`
+               `else :`
+                   `return False # return false`
+
+             `search.search_by_function(cust_fun)`
+    
+    3. Regex Search: This allows its user to search storied SQL queries' by parameter re.search.
+     
+      Search Algo: Python re.search 
+
+      Usange: `search.search_by_regex('A-z')`
+
+
+
+- FindCard Features
+   
+  FindCard allows its user to find SQL queries by passing a SQL query. for example
+  we need to find a name, creator for a SQL query but we don't have Metabase query creator, card id, name, etc
+  but we have the query this feature allow you to find possible match query by using nltk's word_tokenize, probability
+  functions.
+
+  Search Algo: using nltk word_tokenize, probability cross-checks with all storied SQL queries in Metabase. 
+
+  Usage: `cooning soon`
+
+
+- Migrate Features
+
+  Migrate Feature allow its user to migrate already storied Metabase query to new Metabase query. You also use it to sync two 
+  Metabase instances for storied queries.
+
+  Search Algo: using get method on old/instance-1 and applying post method on new/instance-2 
+
+  Usage: `cooning soon`
+
+
+
+
+
+
+
+
 
 
 
